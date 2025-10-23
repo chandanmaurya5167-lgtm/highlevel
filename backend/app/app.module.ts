@@ -5,12 +5,10 @@ import { DynamicModuleOptionType } from './common/common.types';
 import { winstonOptions } from './common/logger';
 import { CronModule } from './cron/cron.module';
 import { PostgresModule } from './database/postgres/postgres.module';
-import { RedisCacheModule } from './database/redis/redis.module';
 import { KafkaModule } from './kafka/kafka.module';
 import { APP_INTERCEPTOR } from '@nestjs/core';
 import { AppInterceptor } from './app.interceptor';
 import { AppController } from './app.controller';
-import { HealthModule } from './health/health.module';
 import { ServeStaticModule } from '@nestjs/serve-static';
 import { join } from 'path';
 import { ClientModule } from 'app/api/client/client.module';
@@ -18,13 +16,11 @@ import { RoutesModule } from 'app/api/routes.module';
 
 @Module({
   imports: [
-    RedisCacheModule,
     PostgresModule,
     WinstonModule.forRoot(winstonOptions),
     ServeStaticModule.forRoot({
       rootPath: join(__dirname, './../../', 'dist'),
     }),
-    HealthModule,
     RoutesModule,
 
     // Keep this module in last as this is used for FrontEnd Route.

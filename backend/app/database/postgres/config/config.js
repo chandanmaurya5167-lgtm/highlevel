@@ -10,6 +10,12 @@ module.exports = {
     autoLoadModels: true,
     logging: false,
     prepared_statements: true,
+    dialectOptions: {
+      ssl: {
+        require: true,           // ✅ force SSL
+        rejectUnauthorized: false // ⚠️ allow self-signed certs (use only for dev)
+      }
+    }
   },
   production: {
     // write: {

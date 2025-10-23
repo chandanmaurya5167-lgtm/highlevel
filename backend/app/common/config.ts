@@ -49,7 +49,7 @@ const conf = convict({
     url: {
       doc: 'PostgreSQL connection URL',
       format: String,
-      default: 'postgresql://admin:newStrongPassword@127.0.0.1:5434/wallet_db',
+      default: 'postgresql://neondb_owner:npg_lEgb0y8ePszm@ep-royal-resonance-adrlkr1e-pooler.c-2.us-east-1.aws.neon.tech/neondb?sslmode=require',
       env: 'POSTGRES_URL',
       arg: 'postgres_url',
     },
